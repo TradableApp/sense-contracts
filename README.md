@@ -113,13 +113,16 @@ agree. If they do not, calls revert and points can be held where they are.
   is listed again.
 - **The escrow's owner can undo the rule** by upgrading the escrow, since a listed escrow can send
   to anyone. Keep the escrow and the token under the same owner.
-- **List the treasury by name, even when the treasury is the owner.** The owner's exemption moves
-  when ownership moves; a treasury that relied on it would stop receiving fees that day.
+- **List by role, never for ownership.** List the treasury and each SenseAI escrow by name, the
+  treasury even when it is the owner: the owner is exempt only while it is the owner
+  (`isTransferExempt`), so a treasury that relied on ownership would stop receiving fees the day
+  ownership moves. Do not list an address only because it is the owner: it is exempt already, and
+  the listing would stay behind after ownership moves.
 - **Before handing ownership over, move the supply** to the new owner or a listed treasury. What an
   old owner still holds afterwards can only go to an exempt address.
-- **Never list the owner.** The owner is exempt already, and a listing would stay behind after
-  ownership moves. The list cannot be read back from the chain in one call: rebuild it from
-  `TransferExemptSet` events, and check it whenever ownership changes.
+- **The list cannot be read back from the chain in one call**, and `isTransferExempt` cannot tell
+  an owner's exemption from a listing: rebuild the list from `TransferExemptSet` events, and check
+  it whenever ownership changes.
 - **Pausing the token stops SenseAI answers**, because settling an answer moves points.
 - Points sent straight to an escrow, without a prompt, stay there.
 
