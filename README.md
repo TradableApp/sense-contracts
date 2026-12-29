@@ -102,6 +102,11 @@ bun run deploy:mainnet
 After deploying, the owner lists the treasury and each SenseAI escrow with `setTransferExempt`.
 When the owner is not the deployer, the owner does this itself.
 
+A deploy or an upgrade on a real network writes `.openzeppelin/<network>.json` (`base.json` for
+Base mainnet, `base-sepolia.json` for Base Sepolia). The file is committed as the tool wrote it,
+because a later upgrade is checked against it. It is never edited by hand, and an entry is never
+copied from one network's file into another's, even while both networks run the same version.
+
 ## 🧭 Operating the exempt list
 
 The escrow pays the treasury and refunds wallets, so the list and the escrow's settings have to
